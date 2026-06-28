@@ -1,0 +1,34 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+<h2>🛒 Your Shopping Cart</h2>
+{% if cart_items %}
+    <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+        <thead>
+            <tr style="background-color: #333; color: white; text-align: left;">
+                <th style="padding: 10px;">Product</th>
+                <th style="padding: 10px;">Quantity</th>
+                <th style="padding: 10px;">Price</th>
+                <th style="padding: 10px;">Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart_items %}
+            <tr style="border-bottom: 1px solid #ddd;">
+                <td style="padding: 10px;">{{ item.product.name }}</td>
+                <td style="padding: 10px;">{{ item.quantity }}</td>
+                <td style="padding: 10px;">₹{{ item.product.price }}</td>
+                <td style="padding: 10px;">₹{{ item.total_price }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <div style="text-align: right; margin-top: 20px;">
+        <h3>Grand Total: <span style="color: #28a745;">₹{{ total_price }}</span></h3>
+        <a href="/" class="btn" style="background-color: #007bff;">Continue Shopping</a>
+        <a href="#" class="btn" onclick="alert('Order Placed Successfully! 🎉')" style="background-color: #ffc107; color: black;">Proceed to Checkout ➡️</a>
+    </div>
+{% else %}
+    <p>Your cart is empty. <a href="/">Go back to shop</a> and add some items!</p>
+{% endif %}
+{% endblock %}
